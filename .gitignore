@@ -1,0 +1,6 @@
+.local/
+.env
+.DS_Store
+__pycache__/
+*.pfx
+*.p12
