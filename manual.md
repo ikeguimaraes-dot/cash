@@ -203,21 +203,29 @@ Após estabilização, avaliar CRM, fidelidade e cashback, delivery, contratos, 
 
 ## 10. Roadmap e critérios de passagem
 
-As fases podem avançar em paralelo no laboratório. A instalação local antecipou parte das fases 02 a 04. A liberação de uma loja depende das evidências abaixo.
+As fases podem avançar em paralelo no laboratório. O status **Concluído** vale para o teste descrito, **Parcialmente validado** indica que parte da fase tem evidência e **Pendente** indica que o critério de aceite ainda precisa de validação. Revise e atualize o roadmap a cada mudança relevante, registrando a evidência, seu alcance e o que ainda falta.
+
+### Marcos concluídos no escopo do piloto
+
+- **Piloto técnico em Cloud.** Odoo 18 Community e PostgreSQL 16 em Docker foram validados com seis módulos instalados (`point_of_sale`, `pos_restaurant`, `stock`, `purchase_stock`, `account` e `l10n_br`). Uma checagem posterior à publicação, relatada em outro chat, confirmou que os volumes existentes estavam acessíveis, o banco respondia, os módulos seguiam instalados e o HTTP local respondia. A autenticação foi verificada em transação. O login em sessão web, a hospedagem contínua e o acesso pelo celular seguem pendentes.
+- **Venda fictícia pelo ORM.** O teste abriu o caixa, registrou a venda e o pagamento em dinheiro, confirmou o fechamento com lançamento contábil e reverteu a transação. O teste de venda pela interface continua pendente.
+- **Escrita Git na branch de teste.** Um único push de commit vazio com identidade `noreply` criou a branch `codex-cloud-write-test-noreply-01` no commit `7618374fdc5a1b8d22bec3aef487a2a7e5f6aebf`, conforme o relato do teste e a ref confirmada no GitHub. `main` permaneceu no mesmo commit e o teste terminou sem PR. A evidência vale para a escrita nessa branch. O fluxo de merge em `main` e a hospedagem seguem sem validação.
+
+As fontes do piloto são o [README](README.md), a [configuração do Docker Compose](compose.yaml), os scripts de [verificação do piloto](scripts/pilot.py) e [simulação de venda](scripts/test_sale.py) e os resultados das checagens em Cloud relatados nos chats anteriores. A liberação de uma loja depende dos critérios abaixo.
 
 | Fase | Estado | Entrega e critério de aceite |
 |---|---|---|
-| 00 · Descoberta | Em curso | SP e dois tipos de comanda confirmados. Completar ficha da unidade e acompanhar um turno real |
-| 01 · Viabilidade do PDV | Em curso | Comparar localização fiscal e emissor. Testar NFC-e em homologação, periféricos, rede e contingência |
-| 02 · Fundação | Parcial | Ambiente local disponível. Validar perfis, isolamento, versões fixadas e restauração |
-| 03 · Cadastros e estoque | Parcial | Substituir exemplos por catálogo validado em homologação. Conferir uma compra, uma receita, uma perda e um inventário |
-| 04 · Salão e caixa | Parcial | Teste básico pelo ORM aprovado. Executar a matriz da seção 4 em dois terminais, testar impressão e obter aceite de um turno simulado |
-| 05 · Financeiro e bancos | Planejada | Conciliar dinheiro, Pix e cartão com extrato e identificar uma divergência intencional |
-| 06 · Compras e documentos | Planejada | Cruzar pedido, recebimento, XML, DDA e PDF sem duplicar parcelas. Demonstrar uma exceção |
-| 07 · Tesouraria | Planejada | Validar alçadas, recusa, alteração após aprovação, timeout e lote parcial em ambiente bancário de testes |
-| 08 · Controladoria | Planejada | Fechar um período de referência e comparar DRE, caixa e consolidação com números conferidos |
-| 09 · IA e agentes | Planejada | Medir qualidade em amostra revisada e provar que o agente não consegue autorizar pagamentos |
-| 10 · Expansão | Planejada | Operar uma unidade com acompanhamento, plano de retorno e indicadores aprovados antes de replicar |
+| 00 · Descoberta | Parcialmente validado | SP e dois tipos de comanda confirmados. Completar ficha da unidade e acompanhar um turno real |
+| 01 · Viabilidade do PDV | Pendente | Comparar localização fiscal e emissor. Homologar NFC-e, cancelamento, rede, equipamentos e procedimentos de contingência |
+| 02 · Fundação | Parcialmente validado | Piloto técnico em Docker validado no escopo descrito acima. Validar perfis, isolamento, versões fixadas, hospedagem contínua, acesso pelo celular, backup independente e restauração isolada do banco e filestore. Vercel, Railway e Supabase seguem sem validação |
+| 03 · Cadastros e estoque | Parcialmente validado | Salão e produtos fictícios configurados no piloto. Substituir exemplos por catálogo validado em homologação. Conferir uma compra, uma receita, uma perda e um inventário |
+| 04 · Salão e caixa | Parcialmente validado | Venda fictícia pelo ORM testada e revertida. Homologar login e operação pela interface, executar a matriz da seção 4 em dois terminais, testar impressão e obter aceite de um turno simulado |
+| 05 · Financeiro e bancos | Pendente | Conciliar dinheiro, Pix e cartão com extrato e identificar uma divergência intencional |
+| 06 · Compras e documentos | Pendente | Cruzar pedido, recebimento, XML, DDA e PDF sem duplicar parcelas. Demonstrar uma exceção |
+| 07 · Tesouraria | Pendente | Validar alçadas, recusa, alteração após aprovação, timeout e lote parcial em ambiente bancário de testes |
+| 08 · Controladoria | Pendente | Fechar um período de referência e comparar DRE, caixa e consolidação com números conferidos |
+| 09 · IA e agentes | Pendente | Medir qualidade em amostra revisada e provar que o agente não consegue autorizar pagamentos |
+| 10 · Expansão | Pendente | Operar uma unidade com acompanhamento, plano de retorno e indicadores aprovados antes de replicar |
 
 ### Próxima entrega — turno simulado em SP
 
